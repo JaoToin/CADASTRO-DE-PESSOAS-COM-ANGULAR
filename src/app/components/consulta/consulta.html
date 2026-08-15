@@ -3,8 +3,8 @@
     <header>
         <h3>TABELA DE CONSULTA</h3>
         <nav>
-            <a href="#" routerLink="/cadastropessoa">FORMULARIO</a>
-            <a href="#" routerLink="/consulta" >CONSULTA</a>
+            <a routerLink="/cadastropessoa">FORMULARIO</a>
+            <a routerLink="/consulta" >CONSULTA</a>
         </nav>
     </header>
 
@@ -35,20 +35,26 @@
                 <tbody>
 
 
-                  @for(elem of listaTabela; track elem.id) {
+                  @for(elem of listaPessoa(); track elem.id) {
                     <tr>
+                        <td>{{elem.id}}</td>
                         <td>{{elem.nome}}</td>
                         <td>{{elem.email}}</td>
                         <td>{{elem.cpf}}</td>
                         <td>{{elem.dataNascimento}}</td>
                         <td>{{elem.uf}}</td>
-                        <td>{{elem.mu}}</td>
+                        <td>{{elem.municipio}}</td>
                         <td>
-                            <a [routerLink]="['/cadastropessoa', elem.id]">EDITAR</a>
+                        <span class="btns-lista">
+                        <a class="lnk-editar" (click)="buscarPorId(elem)"> Editar </a>
+                        </span>
                         </td>
                         <td>
-                            <button type="button" (click)="remover(elem.id)">REMOVER</button>
+                        <span class="btns-lista">
+                        <a class="lnk-excluir"  (click)="exluir(elem)"> Excluir </a>
+                        </span>
                         </td>
+
 
                     </tr>
                 } @empty {

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Pessoa } from '../models/pessoa';
-import { PessoaService } from './pessoa-service';
+import { Pessoa } from '../../../models/pessoa';
+import { PessoaService } from '../pessoa-service';
 
 describe('PessoaService', () => {
   let service: PessoaService;

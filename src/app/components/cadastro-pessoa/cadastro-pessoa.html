@@ -1,0 +1,67 @@
+
+<div id="geral">
+    <header>
+        <h3>CADASTRO DE CLIENTES</h3>
+        <nav>
+
+            <a routerLink="/cadastropessoa">FORMULARIO</a>
+
+            <a routerLink="/consulta">CONSULTA</a>
+
+        </nav>
+    </header>
+
+    <main id="corpo-central">
+        <div id="form">
+
+            <form id="formulario">
+                <h2>DADOS PESSOAIS</h2>
+
+                <input type="text" id="nome" name="nome" required placeholder="DIGITE SEU NOME" [(ngModel)]="nome">
+
+                <input type="email" id="email" name="email" required placeholder="DigiteSeuEmail@gmail.com" [(ngModel)]="email">
+
+                <input type="number" id="cpf" name="cpf" required placeholder="000.000.000-00" [(ngModel)]="cpf">
+
+                <input type="date" id="data" name="data" required [(ngModel)]="dataNascimento">
+
+
+        <label for="uf">UF*</label>
+        <select name="uf" [(ngModel)]="uf" (change)="carregarMunicipios()" class="elem-form-02">
+
+            <option selected [ngValue]="''">SELECIONE A UF</option>
+
+            @for (item of ufs; track item.id) {
+                <option [ngValue]="item.sigla">
+                    {{ item.sigla }} - {{ item.nome }}
+                </option>
+            }
+        </select>
+
+        <label for="cidade">Cidade*</label>
+        <select id="municipio" name="municipio" [(ngModel)]="municipio" [disabled]="mu.length === 0" class="elem-form-02">
+
+          <option [ngValue]="''">SELECIONE O MUNICÍPIO</option>
+
+            @for (item of mu; track item.id) {
+                <option [ngValue]="item.nome">
+                    {{ item.nome }}
+                </option>
+            }
+        </select>
+
+
+        <div id="div-btns">
+            <button type="button" id="btnSalvar" (click)="save()"> {{edit ? 'Alterar' : 'Salvar'}} </button>
+            <button type="reset" id="btnLimpar" (click)="limpaAtributos()"> Limpar </button>
+        </div>
+        </form>
+
+        </div>
+    </main>
+
+    <footer>
+        <h4>jguedes@gmail.com</h4>
+        <a href="https://instagram/jao_guedesxs">instagram</a>
+    </footer>
+</div>

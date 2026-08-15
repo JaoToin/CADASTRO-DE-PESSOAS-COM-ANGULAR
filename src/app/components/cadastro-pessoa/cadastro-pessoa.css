@@ -152,6 +152,7 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
 }
 
 footer h4 {
@@ -180,6 +181,7 @@ button{
     border: none;
     background-color: #1e3a8a;
     color: #FFFFFF;
+    margin-top: 10px;
 }
 
 button:hover{
